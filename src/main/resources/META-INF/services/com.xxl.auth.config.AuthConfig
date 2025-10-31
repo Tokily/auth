@@ -1,0 +1,4 @@
+# 利用java自带spi、@Import以及实现DeferredImportSelector，实现动态配置
+com.xxl.auth.config.AuthConfiguration
+com.xxl.auth.config.AuthControllerConfiguration
+com.xxl.auth.config.AuthTypeConfiguration

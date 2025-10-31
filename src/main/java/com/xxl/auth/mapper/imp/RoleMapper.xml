@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xxl.auth.mapper.imp.RoleMapper">
+    <resultMap id="BaseResultMap" type="com.xxl.auth.bean.base.Role">
+        <id column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="parent_id" jdbcType="VARCHAR" property="parentId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="enable" jdbcType="BOOLEAN" property="enable"/>
+        <result column="display" jdbcType="BOOLEAN" property="display"/>
+        <result column="role_type" jdbcType="INTEGER" property="roleType"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="create_id" jdbcType="VARCHAR" property="createId"/>
+        <result column="create_time" jdbcType="BIGINT" property="createTime"/>
+        <result column="update_id" jdbcType="VARCHAR" property="updateId"/>
+        <result column="update_time" jdbcType="BIGINT" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id
+        , parent_id, `name`, `enable`, display, role_type, remark, sort, create_id, create_time, update_id, update_time
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_role
+        where id = #{id,jdbcType=VARCHAR}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete
+        from auth_role
+        where id in (
+        <foreach collection="ids" item="item" separator=",">
+            #{item}
+        </foreach>
+        )
+    </delete>
+    <insert id="insert" parameterType="com.xxl.auth.bean.base.Role">
+        insert into auth_role (id, parent_id, `name`, `enable`,
+                               display, role_type, remark, sort, create_id, create_time, update_id, update_time)
+        values (#{id,jdbcType=VARCHAR}, #{parentId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR},
+                #{enable,jdbcType=BOOLEAN},
+                #{display,jdbcType=BOOLEAN}, #{roleType,jdbcType=INTEGER}, #{remark,jdbcType=VARCHAR}, #{sort},
+                #{createId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT},
+                #{updateId,jdbcType=VARCHAR}, #{updateTime,jdbcType=BIGINT})
+    </insert>
+
+    <update id="updateByPrimaryKey" parameterType="com.xxl.auth.bean.base.Role">
+        update auth_role
+        set parent_id   = #{parentId,jdbcType=VARCHAR},
+            `name`      = #{name,jdbcType=VARCHAR},
+            `enable`    = #{enable,jdbcType=BOOLEAN},
+            display     = #{display,jdbcType=BOOLEAN},
+            role_type   = #{roleType,jdbcType=INTEGER},
+            remark      = #{remark,jdbcType=VARCHAR},
+            sort        = #{sort},
+            create_id   = #{createId,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=BIGINT},
+            update_id   = #{updateId,jdbcType=VARCHAR},
+            update_time = #{updateTime,jdbcType=BIGINT}
+        where id = #{id,jdbcType=VARCHAR}
+    </update>
+
+    <!-- 获取所有角色 -->
+    <select id="selectAllForMap" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_role
+    </select>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_role
+        <where>
+            <if test="id!=null and id.size>0">
+                and id in (
+                <foreach collection="id" separator="," item="item">
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="parentId!=null and parentId.size>0">
+                and parent_id in (
+                <foreach collection="parentId" separator="," item="item">
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="name!=null and name!=''">
+                and `name` like concat('%',#{name},'%')
+            </if>
+            <if test="enable!=null">
+                and enable = #{enable}
+            </if>
+            <if test="display!=null">
+                and display = #{display}
+            </if>
+            <if test="roleType!=null and roleType.size>0">
+                and role_type in (
+                <foreach collection="roleType" separator="," item="item">
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="sortBegin!=null">
+                and sort >= #{sortBegin}
+            </if>
+            <if test="sortEnd!=null">
+                and #{sortEnd} >= sort
+            </if>
+            <if test="createTimeBegin!=null">
+                and create_time >= #{createTimeBegin}
+            </if>
+            <if test="createTimeEnd!=null">
+                and #{createTimeEnd} >= create_time
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectByType" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_role where role_type=#{type}
+    </select>
+
+    <select id="selectAllList">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_role
+    </select>
+
+    <insert id="insertMore">
+        insert into auth_role (<include refid="Base_Column_List"/>)
+        values
+        <foreach item="data" collection="values" separator=",">
+            (#{data.id},
+            #{data.parentId},
+            #{data.name},
+            #{data.enable},
+            #{data.display},
+            #{data.roleType},
+            #{data.remark},
+            #{data.sort},
+            #{data.createId},
+            #{data.createTime},
+            #{data.updateId},
+            #{data.updateTime})
+        </foreach>
+    </insert>
+
+</mapper>

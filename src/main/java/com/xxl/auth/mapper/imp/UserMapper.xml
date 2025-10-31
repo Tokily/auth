@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xxl.auth.mapper.imp.UserMapper">
+    <resultMap id="BaseResultMap" type="com.xxl.auth.bean.base.User">
+        <id column="id" jdbcType="VARCHAR" property="id"/>
+        <result column="account" jdbcType="VARCHAR" property="account"/>
+        <result column="password" jdbcType="VARCHAR" property="password"/>
+        <result column="enable" jdbcType="BOOLEAN" property="enable"/>
+        <result column="display" jdbcType="BOOLEAN" property="display"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="create_id" jdbcType="VARCHAR" property="createId"/>
+        <result column="create_time" jdbcType="BIGINT" property="createTime"/>
+        <result column="update_id" jdbcType="VARCHAR" property="updateId"/>
+        <result column="update_time" jdbcType="BIGINT" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id
+        , account
+        , `password`, `enable`, display, remark, create_id, create_time, update_id,
+    update_time
+    </sql>
+
+    <sql id="Base_Column_List1">
+        id
+        , account
+        , `enable`, display, remark, create_id, create_time, update_id,
+    update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_user
+        where id = #{id,jdbcType=VARCHAR}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+        delete
+        from auth_user
+        where id = #{id,jdbcType=VARCHAR}
+    </delete>
+
+    <insert id="insert" parameterType="com.xxl.auth.bean.base.User">
+        insert into auth_user (id, account, `password`, `enable`, display,
+                               remark, create_id, create_time,
+                               update_id, update_time)
+        values (#{id,jdbcType=VARCHAR}, #{account,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR},
+                #{enable,jdbcType=BOOLEAN},
+                #{display,jdbcType=BOOLEAN},
+                #{remark,jdbcType=VARCHAR}, #{createId,jdbcType=VARCHAR}, #{createTime,jdbcType=BIGINT},
+                #{updateId,jdbcType=VARCHAR}, #{updateTime,jdbcType=BIGINT})
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.xxl.auth.bean.base.User">
+        update auth_user
+        <set>
+            <if test="password != null">
+                `password` = #{password,jdbcType=VARCHAR},
+            </if>
+            <if test="enable != null">
+                `enable` = #{enable,jdbcType=BOOLEAN},
+            </if>
+            <if test="display != null">
+                display = #{display,jdbcType=BOOLEAN},
+            </if>
+            <if test="remark != null">
+                remark = #{remark,jdbcType=VARCHAR},
+            </if>
+            <if test="createId != null">
+                create_id = #{createId,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=BIGINT},
+            </if>
+            <if test="updateId != null">
+                update_id = #{updateId,jdbcType=VARCHAR},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=BIGINT},
+            </if>
+        </set>
+        where id = #{id,jdbcType=VARCHAR}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.xxl.auth.bean.base.User">
+        update auth_user
+        set `password`  = #{password,jdbcType=VARCHAR},
+            `enable`    = #{enable,jdbcType=BOOLEAN},
+            display     = #{display,jdbcType=BOOLEAN},
+            remark      = #{remark,jdbcType=VARCHAR},
+            create_id   = #{createId,jdbcType=VARCHAR},
+            create_time = #{createTime,jdbcType=BIGINT},
+            update_id   = #{updateId,jdbcType=VARCHAR},
+            update_time = #{updateTime,jdbcType=BIGINT}
+        where id = #{id,jdbcType=VARCHAR}
+    </update>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List1"/>
+        from auth_user
+        <where>
+            <if test="id!=null and id.size>0">
+                and id in (
+                <foreach collection="id" item="item" separator=",">
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="account!=null and account.size>0">
+                and account in (
+                <foreach collection="account" item="item" separator=",">
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="enable!=null">
+                and enable=#{enable}
+            </if>
+            <if test="createTimeBegin!=null">
+                and create_time>=#{createTimeBegin}
+            </if>
+            <if test="createTimeEnd!=null">
+                and #{createTimeEnd}>=create_time
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectUserByAccount" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_user
+        where account = #{account}
+    </select>
+
+    <select id="selectByIds" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_user
+        where id in (
+        <foreach collection="userIds" item="item" separator=",">
+            #{item}
+        </foreach>)
+    </select>
+
+    <update id="updateUserStatus">
+        update auth_user
+        set `enable`    = #{status},
+            update_id   = #{updateId},
+            update_time = #{time}
+        where id = #{key.id}
+    </update>
+
+    <select id="selectMore" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from auth_user
+        where id in (
+        <foreach collection="ids" item="item" separator=",">
+            #{item}
+        </foreach>)
+    </select>
+
+</mapper>

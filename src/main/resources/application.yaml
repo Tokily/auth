@@ -1,0 +1,59 @@
+auth:
+  general:
+    use-default-mapper: true
+    use-default-redis: true
+    use-default-controller: true
+    use-default-interceptor: true
+    use-default-page: true
+    super-id:
+      - admin
+    token-overdue: 1000
+    login-allow-url:
+      - GET:/d/menu/tree/all
+
+
+    # 类型相关配置
+    type:
+      # 角色类型配置
+      role:
+        #角色类型值（整数）
+        0:
+          #类型名称
+          name: common type
+          #类型策略
+          strategy:
+            #执行类型（如添加、删除、修改，详见com.xxl.auth.bean.config.OperationType）
+            #执行类型策略（默认策略见com.xxl.auth.service.type包)
+            #可自定义策略需实现com.xxl.auth.service.type.template.TypeStrategyInterface，并注入spring
+            add: com.xxl.auth.service.type.GeneralType
+        1:
+          name: other type
+
+      menu:
+        0:
+          name: menu type
+          strategy:
+            add: com.xxl.auth.service.type.GeneralType
+            delete: com.xxl.auth.service.type.GeneralType
+        1:
+          name: other type
+          strategy:
+            add: com.xxl.auth.service.type.GeneralType
+            delete: com.xxl.auth.service.type.GeneralType
+
+
+  store:
+    username: root
+    password: Tokily123!
+    jdbc-url: jdbc:mysql://192.168.1.172:3307/reception?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: 192.168.1.172
+    port: 6380
+    single-server-config:
+      password: Tokily123!
+
+logging:
+  level:
+    com.xxl.auth.mapper: debug
