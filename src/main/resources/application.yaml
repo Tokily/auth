@@ -45,11 +45,11 @@ auth:
   store:
     username: root
     password: Tokily123!
-    jdbc-url: jdbc:mysql://192.168.1.172:3307/reception?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai
+    jdbc-url: jdbc:mysql://192.168.2.200:3307/reception?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   redis:
-    host: 192.168.1.172
+    host: 192.168.2.200
     port: 6380
     single-server-config:
       password: Tokily123!
